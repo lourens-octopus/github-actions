@@ -4,5 +4,5 @@ module.exports = {
 
   // The github-action preset rebuilds dist/ after each update, but presets can't allow commands, so allow it here.
   allowShellExecutorForPostUpgradeCommands: true,
-  allowedCommands: ['^npm ci --ignore-scripts && npm run build$'],
-};
+  allowedCommands: ['^npm ci --ignore-scripts && npm run build$']
+}
