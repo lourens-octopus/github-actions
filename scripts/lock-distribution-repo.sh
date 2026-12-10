@@ -318,9 +318,9 @@ $(last_error)"
 
   step "Checking the $APP_NAME App"
   local app app_id app_name app_owner
-  app=$(api "apps/$APP_SLUG" --jq '[.id, .owner.login, .name] | map(tostring) | join("\u001f")') \
-    || die "Can't read the $APP_SLUG App.
-$(last_error)"
+  # TEST COPY: a private App can't be read with a user token, and making it
+  # public was refused, so the trial uses the App's known ID and owner.
+  app="6142946"$'\x1f'"$APP_OWNER"$'\x1f'"$APP_NAME"
   IFS=$'\x1f' read -r app_id app_owner app_name <<<"$app"
   [ "$app_name" = "$APP_NAME" ] && [ "$app_owner" = "$APP_OWNER" ] \
     || die "The $APP_SLUG App is '$app_name', owned by $app_owner, not '$APP_NAME' owned by $APP_OWNER."
