@@ -6,5 +6,10 @@
   "include-component-in-tag": true,
   "include-v-in-tag": true,
   "tag-separator": "-",
-  "packages": {}
+  "packages": {
+    "packages/create-release-action": {
+      "component": "create-release-action",
+      "extra-files": ["README.md"]
+    }
+  }
 }
