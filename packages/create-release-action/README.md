@@ -1,5 +1,8 @@
 # create-release-action
 
+> [!NOTE]
+> The source, issues and pull requests for this Action live in [`OctopusDeploy/github-actions`](https://github.com/OctopusDeploy/github-actions), under [`packages/create-release-action`](https://github.com/OctopusDeploy/github-actions/tree/main/packages/create-release-action).
+
 <img alt= "" src="https://github.com/OctopusDeploy/github-actions/raw/main/assets/github-actions-octopus.png" />
 
 This is a GitHub Action to create a release in [Octopus Deploy](https://octopus.com/).
@@ -22,7 +25,7 @@ More information about releases in Octopus Deploy:
 
 ## Migration Guide(s)
 
-Please refer to the [migration guide](migration-guide.md) if moving between major versions of this action.
+Please refer to the [migration guide](https://github.com/OctopusDeploy/create-release-action/blob/v4.2.8/migration-guide.md) if moving between major versions of this action.
 
 ## Examples
 

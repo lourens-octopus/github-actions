@@ -9,7 +9,7 @@
   "packages": {
     "packages/create-release-action": {
       "component": "create-release-action",
-      "extra-files": ["README.md"]
+      "extra-files": ["README.md", "smoke-test/action.yml"]
     }
   }
 }

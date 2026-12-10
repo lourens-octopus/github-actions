@@ -1,0 +1,32 @@
+# Generated from workflow-test/action.yml by scripts/generate-smoke-tests.mjs. Don't edit it:
+# change the workflow test and run npm run smoke-tests:generate. Release Please
+# updates the major in the release PR.
+name: Workflow test
+description: Runs create-release-action against the fixtures, as the old repository's self-test did
+inputs:
+  fixtures:
+    description: The fixtures from setup-fixtures, as JSON
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Create a release
+      id: create
+      uses: lourens-octopus/create-release-action@v4 # x-release-please-major
+      env:
+        OCTOPUS_URL: ${{ env.OCTOPUS_TEST_URL }}
+        OCTOPUS_API_KEY: ${{ env.OCTOPUS_TEST_API_KEY }}
+        OCTOPUS_SPACE: ${{ fromJSON(inputs.fixtures).space }}
+      with:
+        project: ${{ fromJSON(inputs.fixtures).workflow_project }}
+
+    - name: Check the release number
+      shell: bash
+      env:
+        RELEASE_NUMBER: ${{ steps.create.outputs.release_number }}
+      run: |
+        if [ -z "$RELEASE_NUMBER" ]; then
+          echo "::error::create-release-action gave no release_number output."
+          exit 1
+        fi
+        echo "Release created: $RELEASE_NUMBER"
