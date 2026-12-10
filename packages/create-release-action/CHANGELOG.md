@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.3.0](https://github.com/lourens-octopus/github-actions/compare/create-release-action-v4.2.8...create-release-action-v4.3.0) (2026-12-10)
+
+
+### Features
+
+* **create-release-action:** move create-release-action into the monorepo ([#7](https://github.com/lourens-octopus/github-actions/issues/7)) ([5e0ab8f](https://github.com/lourens-octopus/github-actions/commit/5e0ab8f0571f52714273a155c6c622be98fbb9b1))
+
 ## [4.2.8](https://github.com/OctopusDeploy/create-release-action/compare/v4.2.7...v4.2.8) (2026-12-03)
 
 
