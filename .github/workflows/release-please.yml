@@ -16,11 +16,9 @@ jobs:
     timeout-minutes: 10
     # RELEASE_PLEASE_GITHUB_TOKEN is a secret of this environment, which only
     # main can use, so a workflow changed on another branch can't read it.
-    environment: Release Please
-    # TEST COPY: the workflow token needs these.
-    permissions:
-      contents: write
-      pull-requests: write
+    # TEST COPY: the test App's key is in Distribution, and the App stands in
+    # for team-github-bot, the tag ruleset's only bypass.
+    environment: Distribution
     # Never cancel a run part way through a release. A waiting run can replace
     # an older waiting one, because each run reads the latest main. Only this
     # job, so a distribution or smoke test doesn't hold up the next run.
@@ -34,12 +32,22 @@ jobs:
       # for PRs that GITHUB_TOKEN creates, and release PRs need test.yml to
       # pass. Its account, team-github-bot, is also the only one the tag
       # ruleset lets create release tags.
+      # TEST COPY: an App token instead of RELEASE_PLEASE_GITHUB_TOKEN.
+      - name: Get a token for Release Please
+        id: app-token
+        uses: actions/create-github-app-token@v3.4.0
+        with:
+          client-id: ${{ vars.ACTIONS_DISTRIBUTION_APP_CLIENT_ID }}
+          private-key: ${{ secrets.ACTIONS_DISTRIBUTION_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
+
       - name: Create releases and update release PRs
         id: release
         uses: googleapis/release-please-action@v5.0.0
         with:
-          # TEST COPY: the workflow token. Release PRs get no CI by themselves.
-          token: ${{ github.token }}
+          token: ${{ steps.app-token.outputs.token }}
 
       # Release Please gives each release's tag as <path>--tag_name, such as
       # packages/await-task-action--tag_name, and lists the paths in
