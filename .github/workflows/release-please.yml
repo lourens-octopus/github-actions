@@ -17,6 +17,10 @@ jobs:
     # RELEASE_PLEASE_GITHUB_TOKEN is a secret of this environment, which only
     # main can use, so a workflow changed on another branch can't read it.
     environment: Release Please
+    # TEST COPY: the workflow token needs these.
+    permissions:
+      contents: write
+      pull-requests: write
     # Never cancel a run part way through a release. A waiting run can replace
     # an older waiting one, because each run reads the latest main. Only this
     # job, so a distribution or smoke test doesn't hold up the next run.
@@ -34,7 +38,8 @@ jobs:
         id: release
         uses: googleapis/release-please-action@v5.0.0
         with:
-          token: ${{ secrets.RELEASE_PLEASE_GITHUB_TOKEN }}
+          # TEST COPY: the workflow token. Release PRs get no CI by themselves.
+          token: ${{ github.token }}
 
       # Release Please gives each release's tag as <path>--tag_name, such as
       # packages/await-task-action--tag_name, and lists the paths in
