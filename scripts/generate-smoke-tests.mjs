@@ -83,7 +83,7 @@ export function smokeTest(name, major, source) {
     const match = rewritable.exec(line);
     if (match) {
       rewritten += 1;
-      return `${match[1]}OctopusDeploy/${name}@v${major} # ${MARKER}`;
+      return `${match[1]}lourens-octopus/${name}@v${major} # ${MARKER}`; // TEST COPY
     }
     if (local.test(line)) {
       throw new Error(`${at} can't be rewritten. Put \`uses: ./packages/${name}\` on its own, with nothing after it.`);

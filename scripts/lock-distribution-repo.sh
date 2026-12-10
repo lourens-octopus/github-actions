@@ -30,8 +30,9 @@ set -euo pipefail
 
 readonly OWNER="OctopusDeploy"
 readonly MONOREPO_NAME="github-actions"
-readonly APP_SLUG="actions-distribution"
-readonly APP_NAME="Actions Distribution"
+readonly APP_SLUG="lourens-test-actions-distribution" # TEST COPY
+readonly APP_NAME="lourens-test-actions-distribution" # TEST COPY
+readonly APP_OWNER="lourens-octopus" # TEST COPY
 readonly BRANCH_RULESET="Distribution lock: branches"
 readonly TAG_RULESET="Distribution lock: tags"
 readonly PROTECTIONS_REPO="$OWNER/GithubBranchProtections"
@@ -321,8 +322,8 @@ $(last_error)"
     || die "Can't read the $APP_SLUG App.
 $(last_error)"
   IFS=$'\x1f' read -r app_id app_owner app_name <<<"$app"
-  [ "$app_name" = "$APP_NAME" ] && [ "$app_owner" = "$OWNER" ] \
-    || die "The $APP_SLUG App is '$app_name', owned by $app_owner, not '$APP_NAME' owned by $OWNER."
+  [ "$app_name" = "$APP_NAME" ] && [ "$app_owner" = "$APP_OWNER" ] \
+    || die "The $APP_SLUG App is '$app_name', owned by $app_owner, not '$APP_NAME' owned by $APP_OWNER."
   [[ "$app_id" =~ ^[0-9]+$ ]] || die "The $APP_SLUG App's id isn't a number: $app_id"
   ok "$APP_NAME is App $app_id"
 

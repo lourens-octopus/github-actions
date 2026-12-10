@@ -38,8 +38,8 @@ describe('smokeTest', () => {
   it("rewrites the package's own uses: lines to the published major, and leaves other packages local", () => {
     const lines = smokeTest('await-task-action', 4, workflowTest).split('\n');
     assert.match(lines[0], /^# Generated from workflow-test\/action\.yml/);
-    assert.ok(lines.includes('      uses: OctopusDeploy/await-task-action@v4 # x-release-please-major'));
-    assert.ok(lines.includes('    - uses: OctopusDeploy/await-task-action@v4 # x-release-please-major'));
+    assert.ok(lines.includes('      uses: lourens-octopus/await-task-action@v4 # x-release-please-major'));
+    assert.ok(lines.includes('    - uses: lourens-octopus/await-task-action@v4 # x-release-please-major'));
     assert.ok(lines.includes('    - uses: ./packages/install-octopus-cli-action'));
     assert.ok(!lines.some((line) => line.includes('./packages/await-task-action')));
   });
@@ -55,7 +55,7 @@ describe('smokeTest', () => {
   it("doesn't touch a package whose name only starts with this one", () => {
     const source = '    - uses: ./packages/login\n    - uses: ./packages/login-extra\n';
     const generated = smokeTest('login', 2, source);
-    assert.match(generated, /uses: OctopusDeploy\/login@v2 # x-release-please-major/);
+    assert.match(generated, /uses: lourens-octopus\/login@v2 # x-release-please-major/);
     assert.match(generated, /uses: \.\/packages\/login-extra$/m);
   });
 
