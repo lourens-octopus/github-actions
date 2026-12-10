@@ -246,7 +246,7 @@ and run this again." ;;
   # Checked here, not left to branch protection, which may not require either.
   local reviews decision approvals changes_requested
   reviews=$(gh pr view "$pr" --repo "$repo" --json reviewDecision,latestReviews \
-    --jq '[(.reviewDecision // "NONE"), ([.latestReviews[] | select(.state == "APPROVED")] | length), ([.latestReviews[] | select(.state == "CHANGES_REQUESTED")] | length)] | map(tostring) | join(" ")') \
+    --jq '[(if (.reviewDecision // "") == "" then "NONE" else .reviewDecision end), ([.latestReviews[] | select(.state == "APPROVED")] | length), ([.latestReviews[] | select(.state == "CHANGES_REQUESTED")] | length)] | map(tostring) | join(" ")') \
     || die "Can't read #$pr's reviews."
   read -r decision approvals changes_requested <<<"$reviews"
   [ "$decision" != CHANGES_REQUESTED ] && [ "$changes_requested" -eq 0 ] \
