@@ -23,7 +23,14 @@ runs:
         PACKAGE: ${{ inputs.package }}
       run: |
         case "$PACKAGE" in
+          create-release-action) ;;
           *)
             echo "::notice::$PACKAGE has no workflow test, so it's skipped. Add packages/$PACKAGE/workflow-test/action.yml and run npm run smoke-tests:generate."
             ;;
         esac
+
+    - name: Run the workflow test for create-release-action
+      if: inputs.package == 'create-release-action'
+      uses: ./packages/create-release-action/workflow-test
+      with:
+        fixtures: ${{ inputs.fixtures }}

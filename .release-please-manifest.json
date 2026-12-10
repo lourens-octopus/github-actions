@@ -1,1 +1,3 @@
-{}
+{
+  "packages/create-release-action": "4.2.8"
+}
