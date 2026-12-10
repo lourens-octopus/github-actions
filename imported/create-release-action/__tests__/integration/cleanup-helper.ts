@@ -15,11 +15,11 @@ export class CleanupHelper {
     toExecute.reverse()
     this.#actions = []
 
-    for (let a of toExecute) {
+    for (const a of toExecute) {
       try {
         const result = a()
         if (result && typeof result === 'object') {
-          const resultObj: any = result
+          const resultObj = result as { then?: unknown }
           if (typeof resultObj?.then === 'function') {
             // it's a promise!
             await resultObj

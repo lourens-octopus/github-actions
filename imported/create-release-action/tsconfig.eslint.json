@@ -1,11 +1,7 @@
 {
-    "extends": "./tsconfig.json",
-    "include": [
-      "src",
-      "__tests__",
-      "renovate-config.cjs"
-    ],
-    "compilerOptions": {
-      "allowJs": true
-    }
+  "extends": "./tsconfig.json",
+  "include": ["src", "__tests__", "renovate-config.cjs"],
+  "compilerOptions": {
+    "allowJs": true
   }
+}
